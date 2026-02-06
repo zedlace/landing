@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZedLace – Grow your business online, without guesswork</title>
+    <meta name="description"
+        content="ZedLace is your personal online presence and growth assistant. Get a free Online Presence Audit that uses smart signals and scoring algorithms to show where you stand and what to improve next." />
+
+    <!-- Optional (nice-to-have) social previews -->
+    <meta property="og:title" content="ZedLace – Your Online Presence & Growth Assistant" />
+    <meta property="og:description"
+        content="Get a free Online Presence Audit powered by smart signals and scoring models—clear priorities, quick wins, and next steps." />
+    <meta property="og:type" content="website" />
+    <!-- <meta property="og:image" content="/og.png" /> -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --color-accent: 79, 70, 229;
+            --color-secondary: 16, 185, 129;
+            --color-tertiary: 56, 189, 248;
+        }
+
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Background glow - ADAPTIVE */
+        .bg-noise {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(var(--color-accent), 0.05), transparent 28%),
+                radial-gradient(circle at 85% 30%, rgba(var(--color-secondary), 0.05), transparent 28%),
+                radial-gradient(circle at 50% 95%, rgba(var(--color-tertiary), 0.05), transparent 40%);
+            transition: background-color 0.5s ease;
+        }
+
+        .dark .bg-noise {
+            background-color: #020617;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(var(--color-accent), 0.18), transparent 28%),
+                radial-gradient(circle at 85% 30%, rgba(var(--color-secondary), 0.12), transparent 28%),
+                radial-gradient(circle at 50% 95%, rgba(var(--color-tertiary), 0.10), transparent 40%);
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.75;
+                transform: scale(0.95);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes slide-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* This actually slides in from the left, so naming corrected */
+        @keyframes slide-in-left {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-status {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .slide-in-up {
+            animation: slide-in-up 0.7s ease-out forwards;
+        }
+
+        .slide-in-left {
+            animation: slide-in-left 0.7s ease-out forwards;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg,
+                    rgb(var(--color-accent)) 0%,
+                    rgb(var(--color-tertiary)) 50%,
+                    rgb(var(--color-secondary)) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass effect - ADAPTIVE */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.06);
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(var(--color-accent), 0.45);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--color-accent), 0.65);
+        }
+
+        /* Respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+
+            .animate-float,
+            .animate-status,
+            .slide-in-up,
+            .slide-in-left {
+                animation: none !important;
+            }
+
+            html {
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <script>
+            // Theme on load
+            (function () {
+                const stored = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (stored === 'dark' || (!stored && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            })();
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            const isDark = root.classList.contains('dark');
+            if (isDark) {
+                root.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                root.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function onLogoError(img) {
+            img.style.display = 'none';
+            const fallback = img.parentElement.querySelector('[data-logo-fallback]');
+            if (fallback) fallback.style.display = 'flex';
+        }
+    </script>
+</head>
+
+<body
+    class="min-h-screen bg-slate-50 text-slate-900 selection:bg-indigo-500/30 dark:bg-slate-950 dark:text-slate-50 transition-colors duration-300">
+
+    <!-- Skip link (accessibility) -->
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900 focus:shadow-lg">
+        Skip to content
+    </a>
+
+    <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-white/5 glass transition-colors">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="flex h-16 items-center justify-between">
+                <a href="/" class="flex items-center gap-2.5 group">
+                    <span
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px] transition-transform group-hover:scale-105">
+                        <span
+                            class="relative flex h-full w-full items-center justify-center rounded-[10px] bg-white dark:bg-slate-950 transition-colors">
+                            <img src="icon.png" alt="ZedLace" class="h-6 w-6 object-contain"
+                                onerror="onLogoError(this)" />
+                            <!-- Proper fallback -->
+                            <span data-logo-fallback
+                                class="hidden absolute inset-0 items-center justify-center rounded-[10px] bg-white dark:bg-slate-950 text-xs font-black text-slate-900 dark:text-white">
+                                Z
+                            </span>
+                        </span>
+                    </span>
+                    <span
+                        class="text-lg font-bold tracking-tight display-font text-slate-900 dark:text-white">ZedLace</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#how" class="hover:text-indigo-600 dark:hover:text-white transition-colors">How it
+                        works</a>
+                    <a href="#report" class="hover:text-indigo-600 dark:hover:text-white transition-colors">The
+                        Audit</a>
+                    <a href="#assistant" class="hover:text-indigo-600 dark:hover:text-white transition-colors">Your
+                        Assistant</a>
+                    <a href="#faq" class="hover:text-indigo-600 dark:hover:text-white transition-colors">FAQ</a>
+                </nav>
+
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <button onclick="toggleTheme()"
+                        class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                        aria-label="Toggle Dark Mode">
+                        <svg class="hidden dark:block w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg class="block dark:hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <a href="/login"
+                        class="hidden sm:block text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white transition">Log
+                        in</a>
+
+                    <a href="#start"
+                        class="rounded-full bg-slate-900 dark:bg-white px-4 sm:px-5 py-2 text-sm font-bold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-all active:scale-95 shadow-lg shadow-slate-900/10 dark:shadow-none">
+                        Start Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="bg-noise transition-colors duration-500">
+
+        <!-- Hero -->
+        <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+
+                    <div class="max-w-2xl slide-in-up">
+                        <div
+                            class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-300 mb-6 backdrop-blur-sm">
+                            <span class="relative flex h-2 w-2">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            Free Online Presence Audit • Ready within 24h
+                        </div>
+
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
+                            Your personal online presence<br />
+                            <span class="gradient-text">and growth assistant.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300/90 leading-relaxed mb-6">
+                            ZedLace is your personal online presence and growth assistant. We use smart signals and
+                            scoring algorithms
+                            to understand where your business stands today — then turn that into clear, owner-friendly
+                            recommendations you can act on immediately.
+                        </p>
+
+                        <!-- Added: quick “what you get” (vague, not revealing your playbook) -->
+                        <ul class="mb-8 grid gap-3 sm:grid-cols-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span
+                                    class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">✓</span>
+                                Clear priorities (what to fix first)
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span
+                                    class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">✓</span>
+                                Quick wins + next-step roadmap
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span
+                                    class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-300">✓</span>
+                                Owner-friendly (no jargon)
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span
+                                    class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300">✓</span>
+                                No passwords or access needed
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-col sm:flex-row gap-4" id="start">
+                            <a href="/start"
+                                class="flex items-center justify-center rounded-xl bg-indigo-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 hover:bg-indigo-500 hover:shadow-indigo-500/40 transition-all hover:-translate-y-1">
+                                Get my free audit
+                            </a>
+                            <a href="#assistant"
+                                class="flex items-center justify-center rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-8 py-4 text-sm font-bold text-slate-700 dark:text-white hover:border-slate-400 hover:bg-slate-50 dark:hover:bg-white/10 transition shadow-sm dark:shadow-none">
+                                What ZedLace does
+                            </a>
+                        </div>
+
+                        <div
+                            class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-slate-500 uppercase tracking-widest">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                No credit card
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Owner-friendly
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Clear next steps
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Preview card -->
+                    <div class="relative group block slide-in-left animate-float">
+                        <div
+                            class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 to-emerald-500 opacity-20 blur-xl group-hover:opacity-30 transition duration-1000">
+                        </div>
+
+                        <div
+                            class="relative rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/95 p-4 sm:p-6 shadow-2xl dark:shadow-none backdrop-blur-sm transition-colors duration-300">
+                            <div
+                                class="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3 sm:pb-4 mb-4 sm:mb-6">
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white display-font">
+                                        Your Free Online Presence Audit</p>
+                                    <p class="text-[9px] sm:text-[10px] text-slate-500 uppercase tracking-tight">Example
+                                        preview</p>
+                                </div>
+                                <div
+                                    class="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                                    <div class="h-2 w-2 rounded-full bg-emerald-500 animate-status"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 sm:space-y-6">
+                                <div class="flex items-end gap-3 sm:gap-4">
+                                    <div
+                                        class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white display-font">
+                                        68<span
+                                            class="text-xl sm:text-2xl text-slate-400 dark:text-slate-600 font-medium">/100</span>
+                                    </div>
+                                    <div class="pb-1 sm:pb-2">
+                                        <p class="text-xs font-bold text-emerald-600 dark:text-emerald-300">Online
+                                            presence score</p>
+                                        <p class="text-[9px] sm:text-[10px] text-slate-500">Strong potential</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                                    <div
+                                        class="rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 p-2.5 sm:p-3 transition-colors">
+                                        <div class="flex justify-between mb-1">
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                                                Website</p>
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-indigo-500 dark:text-indigo-300 font-bold">
+                                                Needs work</p>
+                                        </div>
+                                        <div
+                                            class="h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[55%] bg-indigo-500"></div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 p-2.5 sm:p-3 transition-colors">
+                                        <div class="flex justify-between mb-1">
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                                                Visibility</p>
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-emerald-600 dark:text-emerald-300 font-bold">
+                                                Good</p>
+                                        </div>
+                                        <div
+                                            class="h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[75%] bg-emerald-500"></div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 p-2.5 sm:p-3 transition-colors">
+                                        <div class="flex justify-between mb-1">
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                                                Trust</p>
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-sky-500 dark:text-sky-300 font-bold">
+                                                Strong</p>
+                                        </div>
+                                        <div
+                                            class="h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[80%] bg-sky-500"></div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 p-2.5 sm:p-3 transition-colors">
+                                        <div class="flex justify-between mb-1">
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                                                Momentum</p>
+                                            <p
+                                                class="text-[9px] sm:text-[10px] text-orange-500 dark:text-orange-300 font-bold">
+                                                Low</p>
+                                        </div>
+                                        <div
+                                            class="h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[30%] bg-orange-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 p-3 sm:p-4 transition-colors">
+                                    <p
+                                        class="text-xs font-bold text-indigo-700 dark:text-indigo-200 mb-2 flex items-center gap-2">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" />
+                                        </svg>
+                                        Quick win (example)
+                                    </p>
+                                    <p
+                                        class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-100/85 leading-snug">
+                                        Improve mobile load + simplify the first screen — often the fastest way to
+                                        increase enquiries and bookings.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 sm:mt-6 flex items-center justify-between gap-3">
+                                <p class="text-[10px] sm:text-xs text-slate-500">Starts with a few questions. No logins
+                                    needed.</p>
+                                <a href="/start"
+                                    class="shrink-0 inline-flex items-center justify-center rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold hover:bg-slate-700 dark:hover:bg-white/90 transition">Start</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Assistant -->
+        <section id="assistant"
+            class="py-16 sm:py-24 border-y border-slate-200 dark:border-white/5 bg-slate-100/50 dark:bg-slate-900/30 transition-colors">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-indigo-600 dark:text-indigo-400 text-sm font-bold uppercase tracking-widest mb-3">
+                        Your Growth Assistant</h2>
+                    <h3
+                        class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white display-font">
+                        ZedLace helps you improve your online presence — step by step.
+                    </h3>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Think of ZedLace as a personal assistant focused on growth. We use scoring models and smart
+                        signals to understand your current position,
+                        then translate that into clear recommendations and a simple roadmap.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div
+                        class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:shadow-lg hover:shadow-indigo-500/10 dark:hover:bg-white/[0.07] dark:hover:border-indigo-500/30 transition-all hover:-translate-y-1 shadow-sm dark:shadow-none">
+                        <div
+                            class="h-10 w-10 rounded-lg bg-indigo-50 dark:bg-indigo-500/20 mb-4 flex items-center justify-center text-xl text-indigo-600 dark:text-indigo-200">
+                            🔎</div>
+                        <p class="font-bold text-slate-900 dark:text-white">Analyse your current position</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We evaluate public signals and
+                            performance indicators to see where you stand today.</p>
+                    </div>
+
+                    <div
+                        class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:shadow-lg hover:shadow-sky-500/10 dark:hover:bg-white/[0.07] dark:hover:border-sky-500/30 transition-all hover:-translate-y-1 shadow-sm dark:shadow-none">
+                        <div
+                            class="h-10 w-10 rounded-lg bg-sky-50 dark:bg-sky-500/20 mb-4 flex items-center justify-center text-xl text-sky-600 dark:text-sky-200">
+                            🛠️</div>
+                        <p class="font-bold text-slate-900 dark:text-white">Suggest improvements</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Clear, owner-friendly
+                            recommendations—no confusing jargon.</p>
+                    </div>
+
+                    <div
+                        class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:shadow-lg hover:shadow-emerald-500/10 dark:hover:bg-white/[0.07] dark:hover:border-emerald-500/30 transition-all hover:-translate-y-1 shadow-sm dark:shadow-none">
+                        <div
+                            class="h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-500/20 mb-4 flex items-center justify-center text-xl text-emerald-600 dark:text-emerald-200">
+                            🧭</div>
+                        <p class="font-bold text-slate-900 dark:text-white">Create a growth roadmap</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Quick wins first, then long-term
+                            plays—so you always know what’s next.</p>
+                    </div>
+
+                    <div
+                        class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:shadow-lg hover:shadow-pink-500/10 dark:hover:bg-white/[0.07] dark:hover:border-pink-500/30 transition-all hover:-translate-y-1 shadow-sm dark:shadow-none">
+                        <div
+                            class="h-10 w-10 rounded-lg bg-pink-50 dark:bg-pink-500/20 mb-4 flex items-center justify-center text-xl text-pink-600 dark:text-pink-200">
+                            📣</div>
+                        <p class="font-bold text-slate-900 dark:text-white">Support your planning</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We help you plan messaging and
+                            promotions based on what works in your market.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-12 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 sm:p-8 shadow-sm dark:shadow-none">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-lg font-bold text-slate-900 dark:text-white display-font">Start with a free
+                                Online Presence Audit</p>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300/80">Know where you stand today and
+                                what to improve next—within 24 hours.</p>
+                        </div>
+                        <a href="/start"
+                            class="inline-flex items-center justify-center rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-5 py-3 text-sm font-bold hover:bg-slate-700 dark:hover:bg-white/90 transition whitespace-nowrap">
+                            Start Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How -->
+        <section id="how"
+            class="relative py-16 sm:py-24 border-b border-slate-200 dark:border-white/5 overflow-hidden transition-colors">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2 class="text-indigo-600 dark:text-indigo-400 text-sm font-bold uppercase tracking-widest mb-3">
+                        Our Process</h2>
+                    <h3
+                        class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white display-font">
+                        From mystery to roadmap in 3 steps
+                    </h3>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-xl mx-auto">We do the heavy lifting. You get
+                        the next steps.</p>
+                </div>
+
+                <div class="grid gap-6 sm:gap-8 md:grid-cols-3 relative">
+                    <div
+                        class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-slate-200 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent -translate-y-12 transition-colors">
+                    </div>
+
+                    <div
+                        class="group relative rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 p-6 sm:p-8 hover:shadow-xl hover:shadow-indigo-500/10 dark:hover:bg-white/[0.04] dark:hover:border-indigo-500/30 transition-all duration-300 hover:-translate-y-2 shadow-sm dark:shadow-none">
+                        <div
+                            class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/30 font-bold text-lg shadow-lg shadow-indigo-500/10 z-10 relative">
+                            1</div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Share the basics</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Answer a few quick questions. No complicated setup and no technical knowledge required.
+                        </p>
+                    </div>
+
+                    <div
+                        class="group relative rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 p-6 sm:p-8 hover:shadow-xl hover:shadow-sky-500/10 dark:hover:bg-white/[0.04] dark:hover:border-sky-500/30 transition-all duration-300 hover:-translate-y-2 shadow-sm dark:shadow-none">
+                        <div
+                            class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 ring-1 ring-sky-500/30 font-bold text-lg shadow-lg shadow-sky-500/10 z-10 relative">
+                            2</div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">We run the analysis</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Our system analyses public signals and performance indicators using scoring models to
+                            identify strengths, gaps, and the fastest improvements.
+                        </p>
+                    </div>
+
+                    <div
+                        class="group relative rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 p-6 sm:p-8 hover:shadow-xl hover:shadow-emerald-500/10 dark:hover:bg-white/[0.04] dark:hover:border-emerald-500/30 transition-all duration-300 hover:-translate-y-2 shadow-sm dark:shadow-none">
+                        <div
+                            class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/30 font-bold text-lg shadow-lg shadow-emerald-500/10 z-10 relative">
+                            3</div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">You get a clear audit</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            You receive priorities, quick wins, and next steps — written for owners, not marketers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Audit -->
+        <!-- The Audit -->
+        <section id="report"
+            class="bg-slate-100 dark:bg-slate-900/40 py-16 sm:py-24 border-b border-slate-200 dark:border-white/5 transition-colors">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        
+                    <div>
+                        <h2
+                            class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white mb-6 display-font">
+                            Stop drowning in data.<br />
+                            <span class="text-slate-500">Start focusing on growth.</span>
+                        </h2>
+        
+                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                            Most tools produce long, technical reports. Our audit is short, practical, and written for business
+                            owners.
+                            It answers one question:
+                            <em class="text-slate-900 dark:text-white not-italic font-semibold">"What should I fix first?"</em>
+                        </p>
+        
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <svg class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Online Presence Score</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        A clear snapshot of where you stand today — in plain English.
+                                    </p>
+                                </div>
+                            </li>
+        
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <svg class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">What’s limiting growth</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        The biggest friction points that reduce calls, bookings, or sales.
+                                    </p>
+                                </div>
+                            </li>
+        
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <svg class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Top opportunities</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        Your best next steps — quick wins first, then longer-term plays.
+                                    </p>
+                                </div>
+                            </li>
+        
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <svg class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Simple marketing direction</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        A clear roadmap you can follow — without becoming a marketer.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+        
+                    <!-- The 4-card grid (stronger value communication) -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div
+                            class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-indigo-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10 group">
+                            <div
+                                class="h-10 w-10 rounded-lg bg-indigo-500/15 mb-4 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                📊</div>
+                            <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Presence Score</h5>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                                A clear score from multiple signals—so you instantly know where you stand.
+                            </p>
+                        </div>
+        
+                        <div
+                            class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-sky-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-500/10 group">
+                            <div
+                                class="h-10 w-10 rounded-lg bg-sky-500/15 mb-4 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                🧠</div>
+                            <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Smart Analysis</h5>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                                Detects patterns and gaps that typically block growth.
+                            </p>
+                        </div>
+        
+                        <div
+                            class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/10 group">
+                            <div
+                                class="h-10 w-10 rounded-lg bg-emerald-500/15 mb-4 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                ✅</div>
+                            <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Actionable Fixes</h5>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                                Clear recommendations, ordered by impact—quick wins first.
+                            </p>
+                        </div>
+        
+                        <div
+                            class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-pink-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-500/10 group">
+                            <div
+                                class="h-10 w-10 rounded-lg bg-pink-500/15 mb-4 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                🧭</div>
+                            <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Growth Roadmap</h5>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                                A simple plan that tells you what to do next—without overwhelm.
+                            </p>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FAQ -->
+        <section id="faq" class="py-16 sm:py-24 transition-colors">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-indigo-600 dark:text-indigo-400 text-sm font-bold uppercase tracking-widest mb-3">
+                        FAQ</h2>
+                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white display-font">Common
+                        questions</h3>
+                </div>
+
+                <div class="grid gap-4">
+                    <div
+                        class="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm dark:shadow-none">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2">Is the audit really free?</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Yes. You get a high-level overview of your online presence at no cost—so you understand
+                            where you stand and what to improve next.
+                        </p>
+                    </div>
+
+                    <div
+                        class="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm dark:shadow-none">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2">What do I need to provide?
+                        </h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Just your business basics (name + location) and a website link if you have one. No sensitive
+                            access, no passwords.
+                        </p>
+                    </div>
+
+                    <div
+                        class="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm dark:shadow-none">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2">How long does it take?</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Typically within 24 hours. You’ll get a notification when your report is ready.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Added: bottom CTA (high conversion, low effort) -->
+        <section class="pb-16 sm:pb-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                <div class="relative overflow-hidden rounded-3xl bg-indigo-600 px-6 py-12 shadow-2xl sm:px-12">
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 to-violet-600"></div>
+                    <div class="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
+
+                    <div class="relative flex flex-col items-center text-center">
+                        <h2 class="text-3xl font-black tracking-tight text-white sm:text-4xl display-font">Ready to
+                            uncover your next best move?</h2>
+                        <p class="mt-4 max-w-xl text-lg text-indigo-100">
+                            Start your free Online Presence Audit and get clear priorities—without dashboards or jargon.
+                        </p>
+                        <div class="mt-8 flex w-full max-w-sm flex-col gap-3 sm:flex-row">
+                            <a href="/start"
+                                class="flex w-full items-center justify-center rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-indigo-700 shadow-sm hover:bg-indigo-50 transition">
+                                Start Free
+                            </a>
+                        </div>
+                        <p class="mt-4 text-xs text-indigo-200/70">No credit card required • No passwords needed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer
+            class="border-t border-slate-200 dark:border-white/5 py-12 bg-slate-50 dark:bg-slate-950 transition-colors">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span
+                        class="text-lg font-bold tracking-tight display-font text-slate-900 dark:text-white">ZedLace</span>
+                </div>
+                <div class="flex gap-8 text-sm text-slate-500">
+                    <a href="/privacy" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy</a>
+                    <a href="/terms" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms</a>
+                    <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Twitter</a>
+                </div>
+                <p class="text-sm text-slate-500">© <span id="year"></span> ZedLace. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            document.getElementById('year').textContent = new Date().getFullYear();
+        </script>
+
+    </main>
+</body>
+
+</html>
