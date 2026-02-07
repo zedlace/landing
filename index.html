@@ -165,27 +165,7 @@
             background: rgba(15, 23, 42, 0.6);
         }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
 
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.06);
-        }
-
-        .dark ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.5);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(var(--color-accent), 0.45);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(var(--color-accent), 0.65);
-        }
 
         /* Respect reduced-motion preferences */
         @media (prefers-reduced-motion: reduce) {
@@ -266,12 +246,13 @@
                 </a>
 
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#assistant" class="hover:text-indigo-600 dark:hover:text-white transition-colors">Your
+                        Assistant</a>
                     <a href="#how" class="hover:text-indigo-600 dark:hover:text-white transition-colors">How it
                         works</a>
                     <a href="#report" class="hover:text-indigo-600 dark:hover:text-white transition-colors">The
                         Audit</a>
-                    <a href="#assistant" class="hover:text-indigo-600 dark:hover:text-white transition-colors">Your
-                        Assistant</a>
+                    
                     <a href="#faq" class="hover:text-indigo-600 dark:hover:text-white transition-colors">FAQ</a>
                 </nav>
 
@@ -310,15 +291,6 @@
                 <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
 
                     <div class="max-w-2xl slide-in-up">
-                        <div
-                            class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-300 mb-6 backdrop-blur-sm">
-                            <span class="relative flex h-2 w-2">
-                                <span
-                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                            </span>
-                            Free Online Presence Audit • Ready within 24h
-                        </div>
 
                         <h1
                             class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
@@ -327,10 +299,11 @@
                         </h1>
 
                         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300/90 leading-relaxed mb-6">
-                            ZedLace is your personal online presence and growth assistant. We use smart signals and
-                            scoring algorithms
-                            to understand where your business stands today — then turn that into clear, owner-friendly
-                            recommendations you can act on immediately.
+                            ZedLace is your personal assistant for building and growing your online presence. We use
+                            intelligent signals and scoring
+                            algorithms to understand where your business stands today — then turn those insights into
+                            clear, owner‑friendly
+                            recommendations you can put into action right away.
                         </p>
 
                         <!-- Added: quick “what you get” (vague, not revealing your playbook) -->
@@ -338,35 +311,56 @@
                             <li class="flex items-start gap-2">
                                 <span
                                     class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">✓</span>
-                                Clear priorities (what to fix first)
+                                Clear priorities: know what to fix first
                             </li>
                             <li class="flex items-start gap-2">
                                 <span
                                     class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">✓</span>
-                                Quick wins + next-step roadmap
+                                Quick wins plus a simple next‑step roadmap
                             </li>
                             <li class="flex items-start gap-2">
                                 <span
                                     class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-300">✓</span>
-                                Owner-friendly (no jargon)
+                                Owner‑friendly guidance: no jargon, no fluff
                             </li>
                             <li class="flex items-start gap-2">
                                 <span
                                     class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300">✓</span>
-                                No passwords or access needed
+                                No passwords or access required
                             </li>
                         </ul>
 
                         <div class="flex flex-col sm:flex-row gap-4" id="start">
-                            <a href="/start"
-                                class="flex items-center justify-center rounded-xl bg-indigo-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 hover:bg-indigo-500 hover:shadow-indigo-500/40 transition-all hover:-translate-y-1">
-                                Get my free audit
+                            <!-- Primary CTA -->
+                            <a href="/start" class="group relative flex items-center justify-center gap-2
+                                    rounded-xl bg-indigo-600 px-8 py-4
+                                    text-sm font-bold text-white
+                                    shadow-lg shadow-indigo-500/30
+                                    hover:bg-indigo-500 hover:shadow-indigo-500/40
+                                    transition-all hover:-translate-y-1">
+
+                                Start free audit
                             </a>
-                            <a href="#assistant"
-                                class="flex items-center justify-center rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-8 py-4 text-sm font-bold text-slate-700 dark:text-white hover:border-slate-400 hover:bg-slate-50 dark:hover:bg-white/10 transition shadow-sm dark:shadow-none">
-                                What ZedLace does
+
+                            <!-- Secondary CTA -->
+                            <a href="#assistant" class="flex items-center justify-center rounded-xl
+                                    border border-slate-300 dark:border-white/10
+                                    bg-white dark:bg-white/5
+                                    px-8 py-4 text-sm font-semibold
+                                    text-slate-700 dark:text-slate-200
+                                    hover:border-slate-400 hover:bg-slate-50
+                                    dark:hover:bg-white/10
+                                    transition shadow-sm dark:shadow-none">
+
+                                How it works
                             </a>
                         </div>
+
+                        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                            Takes less than 2 minutes · No signup needed
+                        </p>
+
+
 
                         <div
                             class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-slate-500 uppercase tracking-widest">
@@ -511,15 +505,17 @@
                                     </p>
                                     <p
                                         class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-100/85 leading-snug">
-                                        Your mobile site loads slowly. Compressing images and simplifying the homepage
-                                        can help convert more visitors into calls and bookings.
+                                        Your mobile site loads slowly. Compressing images and simplifying the homepage can help turn more visitors into calls
+                                        and bookings.
                                     </p>
                                 </div>
 
                                 <div
                                     class="rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 p-3 sm:p-4 transition-colors">
-                                    <p class="text-xs font-bold text-emerald-700 dark:text-emerald-200 mb-2">What the audit tells you</p>
-                                    <ul class="text-xs sm:text-sm text-emerald-900/70 dark:text-emerald-50/80 space-y-2">
+                                    <p class="text-xs font-bold text-emerald-700 dark:text-emerald-200 mb-2">What the
+                                        audit tells you</p>
+                                    <ul
+                                        class="text-xs sm:text-sm text-emerald-900/70 dark:text-emerald-50/80 space-y-2">
                                         <li class="flex gap-2">
                                             <span
                                                 class="mt-0.5 h-5 w-5 rounded-md bg-emerald-100 dark:bg-emerald-500/15 ring-1 ring-emerald-500/25 inline-flex items-center justify-center text-emerald-700 dark:text-emerald-200 font-bold text-[10px] flex-shrink-0">1</span>
@@ -561,12 +557,13 @@
                         Your Growth Assistant</h2>
                     <h3
                         class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white display-font">
-                        ZedLace helps you improve your online presence — step by step.
+                        ZedLace helps you build a stronger online presence, step by step.
                     </h3>
                     <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Think of ZedLace as a personal assistant focused on growth. We use scoring models and smart
-                        signals to understand your current position,
-                        then translate that into clear recommendations and a simple roadmap.
+                        Think of ZedLace as a dedicated growth assistant for your business. It analyzes key signals to
+                        understand where you
+                        stand today, then turns that insight into practical recommendations and a simple roadmap you can
+                        follow with confidence.
                     </p>
                 </div>
 
@@ -577,8 +574,7 @@
                             class="h-10 w-10 rounded-lg bg-indigo-50 dark:bg-indigo-500/20 mb-4 flex items-center justify-center text-xl text-indigo-600 dark:text-indigo-200">
                             🔎</div>
                         <p class="font-bold text-slate-900 dark:text-white">Analyse your current position</p>
-                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We evaluate public signals and
-                            performance indicators to see where you stand today.</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We review public signals and performance indicators to understand where your business stands today.</p>
                     </div>
 
                     <div
@@ -587,8 +583,7 @@
                             class="h-10 w-10 rounded-lg bg-sky-50 dark:bg-sky-500/20 mb-4 flex items-center justify-center text-xl text-sky-600 dark:text-sky-200">
                             🛠️</div>
                         <p class="font-bold text-slate-900 dark:text-white">Suggest improvements</p>
-                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Clear, owner-friendly
-                            recommendations—no confusing jargon.</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Clear, practical recommendations written for business owners, not experts.</p>
                     </div>
 
                     <div
@@ -597,8 +592,7 @@
                             class="h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-500/20 mb-4 flex items-center justify-center text-xl text-emerald-600 dark:text-emerald-200">
                             🧭</div>
                         <p class="font-bold text-slate-900 dark:text-white">Create a growth roadmap</p>
-                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Quick wins first, then long-term
-                            plays—so you always know what’s next.</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Quick wins first, followed by long‑term plays so you always know what’s next.</p>
                     </div>
 
                     <div
@@ -607,8 +601,7 @@
                             class="h-10 w-10 rounded-lg bg-pink-50 dark:bg-pink-500/20 mb-4 flex items-center justify-center text-xl text-pink-600 dark:text-pink-200">
                             📣</div>
                         <p class="font-bold text-slate-900 dark:text-white">Support your planning</p>
-                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We help you plan messaging and
-                            promotions based on what works in your market.</p>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We help you plan your messaging and promotions based on what works in your market.</p>
                     </div>
                 </div>
 
@@ -618,8 +611,7 @@
                         <div>
                             <p class="text-lg font-bold text-slate-900 dark:text-white display-font">Start with a free
                                 Online Presence Audit</p>
-                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300/80">Know where you stand today and
-                                what to improve next—within 24 hours.</p>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300/80">Get a clear view of where you stand today and what to improve next, quickly and easily.</p>
                         </div>
                         <a href="/start"
                             class="inline-flex items-center justify-center rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-5 py-3 text-sm font-bold hover:bg-slate-700 dark:hover:bg-white/90 transition whitespace-nowrap">
@@ -646,8 +638,10 @@
                 </div>
 
                 <div class="grid gap-6 sm:gap-8 md:grid-cols-3 relative">
-                    <div
-                        class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-slate-200 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent -translate-y-12 transition-colors">
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-px 
+       bg-slate-200 
+       dark:bg-slate-800/60
+       -translate-y-12 transition-colors">
                     </div>
 
                     <div
@@ -668,8 +662,8 @@
                             2</div>
                         <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">We run the analysis</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Our system analyses public signals and performance indicators using scoring models to
-                            identify strengths, gaps, and the fastest improvements.
+                            Our system reviews public signals and performance indicators using scoring models to identify strengths, gaps, and the
+                            fastest improvements.
                         </p>
                     </div>
 
@@ -680,7 +674,7 @@
                             3</div>
                         <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">You get a clear audit</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            You receive priorities, quick wins, and next steps — written for owners, not marketers.
+                            You receive priorities, quick wins, and next steps written for owners, not marketers.
                         </p>
                     </div>
                 </div>
@@ -693,21 +687,20 @@
             class="bg-slate-100 dark:bg-slate-900/40 py-16 sm:py-24 border-b border-slate-200 dark:border-white/5 transition-colors">
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
                 <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        
+
                     <div>
                         <h2
                             class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white mb-6 display-font">
                             Stop drowning in data.<br />
                             <span class="text-slate-500">Start focusing on growth.</span>
                         </h2>
-        
+
                         <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                            Most tools produce long, technical reports. Our audit is short, practical, and written for business
-                            owners.
-                            It answers one question:
+                            Most tools give you long, technical reports. Our audit is short, practical, and written for business owners. It answers
+                            one simple question:
                             <em class="text-slate-900 dark:text-white not-italic font-semibold">"What should I fix first?"</em>
                         </p>
-        
+
                         <ul class="space-y-6">
                             <li class="flex items-start gap-4">
                                 <div
@@ -719,13 +712,14 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Online Presence Score</p>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Online Presence Score
+                                    </p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        A clear snapshot of where you stand today — in plain English.
+                                        A clear snapshot of where you stand today, explained in plain English.
                                     </p>
                                 </div>
                             </li>
-        
+
                             <li class="flex items-start gap-4">
                                 <div
                                     class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
@@ -736,13 +730,14 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="font-bold text-sm text-slate-900 dark:text-white">What’s limiting growth</p>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">What’s limiting growth
+                                    </p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                         The biggest friction points that reduce calls, bookings, or sales.
                                     </p>
                                 </div>
                             </li>
-        
+
                             <li class="flex items-start gap-4">
                                 <div
                                     class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
@@ -755,11 +750,11 @@
                                 <div>
                                     <p class="font-bold text-sm text-slate-900 dark:text-white">Top opportunities</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        Your best next steps — quick wins first, then longer-term plays.
+                                        Your best next steps, starting with quick wins and moving into longer‑term improvements.
                                     </p>
                                 </div>
                             </li>
-        
+
                             <li class="flex items-start gap-4">
                                 <div
                                     class="mt-1 h-6 w-6 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 ring-1 ring-emerald-500/20 flex items-center justify-center shrink-0">
@@ -770,15 +765,16 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Simple marketing direction</p>
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white">Simple marketing
+                                        direction</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        A clear roadmap you can follow — without becoming a marketer.
+                                        A clear roadmap you can follow without needing to become a marketer.
                                     </p>
                                 </div>
                             </li>
                         </ul>
                     </div>
-        
+
                     <!-- The 4-card grid (stronger value communication) -->
                     <div class="grid grid-cols-2 gap-4">
                         <div
@@ -788,10 +784,10 @@
                                 📊</div>
                             <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Presence Score</h5>
                             <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
-                                A clear score from multiple signals—so you instantly know where you stand.
+                                A clear score based on multiple signals so you instantly know where you stand.
                             </p>
                         </div>
-        
+
                         <div
                             class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-sky-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-500/10 group">
                             <div
@@ -799,10 +795,10 @@
                                 🧠</div>
                             <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Smart Analysis</h5>
                             <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
-                                Detects patterns and gaps that typically block growth.
+                                Identifies patterns and gaps that typically slow down growth.
                             </p>
                         </div>
-        
+
                         <div
                             class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/10 group">
                             <div
@@ -810,10 +806,10 @@
                                 ✅</div>
                             <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Actionable Fixes</h5>
                             <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
-                                Clear recommendations, ordered by impact—quick wins first.
+                                Practical recommendations, ordered by impact, with quick wins first.
                             </p>
                         </div>
-        
+
                         <div
                             class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-pink-500/40 hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-500/10 group">
                             <div
@@ -821,11 +817,11 @@
                                 🧭</div>
                             <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Growth Roadmap</h5>
                             <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
-                                A simple plan that tells you what to do next—without overwhelm.
+                                A simple plan that shows you what to do next without overwhelm.
                             </p>
                         </div>
                     </div>
-        
+
                 </div>
             </div>
         </section>
@@ -846,8 +842,8 @@
                         class="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm dark:shadow-none">
                         <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2">Is the audit really free?</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Yes. You get a high-level overview of your online presence at no cost—so you understand
-                            where you stand and what to improve next.
+                            Yes. You get a high‑level overview of your online presence at no cost, so you can see where you stand and what to
+                            improve next.
                         </p>
                     </div>
 
@@ -856,8 +852,7 @@
                         <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2">What do I need to provide?
                         </h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Just your business basics (name + location) and a website link if you have one. No sensitive
-                            access, no passwords.
+                            Just your business basics (name and location) and a website link if you have one. No sensitive access and no passwords.
                         </p>
                     </div>
 
@@ -865,7 +860,7 @@
                         class="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm dark:shadow-none">
                         <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2">How long does it take?</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Typically within 24 hours. You’ll get a notification when your report is ready.
+                            Usually within 24 hours. You’ll get a notification as soon as your report is ready.
                         </p>
                     </div>
                 </div>
@@ -883,7 +878,7 @@
                         <h2 class="text-3xl font-black tracking-tight text-white sm:text-4xl display-font">Ready to
                             uncover your next best move?</h2>
                         <p class="mt-4 max-w-xl text-lg text-indigo-100">
-                            Start your free Online Presence Audit and get clear priorities—without dashboards or jargon.
+                            Start your free Online Presence Audit and get clear priorities without dashboards or jargon.
                         </p>
                         <div class="mt-8 flex w-full max-w-sm flex-col gap-3 sm:flex-row">
                             <a href="/start"
